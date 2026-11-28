@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f20">
+    <meta name="description" content="CENTRUM OPERACYJNE NASA - osobisty panel zarządzania">
+
+    <title>CENTRUM OPERACYJNE NASA</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>CENTRUM OPERACYJNE NASA</h2>
+                <span>YOUR DIGITAL SPACE</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU GŁÓWNE</div>
+
+        <nav>
+            <button class="nav-button active" onclick="openModule('home', this)">⌂ <span>Panel główny</span></button>
+            <button class="nav-button" onclick="openModule('notes', this)">▤ <span>Notatnik</span></button>
+            <button class="nav-button" onclick="openModule('tasks', this)">☑ <span>Zadania szkolne</span></button>
+            <button class="nav-button" onclick="openModule('games', this)">♧ <span>Gry</span></button>
+            <button class="nav-button" onclick="openModule('tools', this)">◷ <span>Narzędzia</span></button>
+            <button class="nav-button" onclick="openModule('settings', this)">⚙ <span>Ustawienia</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>System aktywny</span>
+            <small>v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="top-label">CENTRUM OPERACYJNE NASA / WORKSPACE</div>
+                <h2 id="pageTitle">Panel główny</h2>
+            </div>
+            <div class="top-clock" id="topClock">00:00:00</div>
+        </header>
+
+        <section class="module active" id="home">
+            <div class="welcome-card">
+                <div>
+                    <span class="eyebrow">TWÓJ OSOBISTY PANEL</span>
+                    <h1>Witaj w CENTRUM OPERACYJNE NASA.</h1>
+                    <p>Jedno miejsce na naukę, organizację i codzienne sprawy.</p>
+                    <div class="welcome-date" id="fullDate"></div>
+                </div>
+                <div class="welcome-symbol">N.</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h3>Twoje podsumowanie</h3>
+                    <p>Aktualny stan aplikacji</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>📝</span>
+                    <p>Notatki</p>
+                    <strong id="noteCount">0</strong>
+                    <small>Zapisane notatki</small>
+                </div>
+                <div class="stat-card">
+                    <span>📚</span>
+                    <p>Zadania</p>
+                    <strong id="taskCount">0</strong>
+                    <small>Pozostałe do wykonania</small>
+                </div>
+                <div class="stat-card">
+                    <span>✓</span>
+                    <p>Ukończone</p>
+                    <strong id="doneCount">0</strong>
+                    <small>Wykonane zadania</small>
+                </div>
+            </div>
+
+            <div class="home-grid">
+                <div class="panel-card">
+                    <div class="card-heading">
+                        <h3>Szybki dostęp</h3>
+                        <span>SHORTCUTS</span>
+                    </div>
+                    <div class="shortcut-grid">
+                        <button onclick="openModule('notes')">📝<span>Notatnik</span></button>
+                        <button onclick="openModule('tasks')">📚<span>Zadania</span></button>
+                        <button onclick="openModule('games')">🎮<span>Gry</span></button>
+                        <button onclick="openModule('tools')">⏱️<span>Narzędzia</span></button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="card-heading">
+                        <h3>Najbliższe zadania</h3>
+                        <span>TO DO</span>
+                    </div>
+                    <div id="homeTasks" class="home-task-list">
+                        <p class="empty-message">Brak zadań. Masz chwilę spokoju!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="module" id="notes">
+            <div class="section-heading">
+                <div>
+                    <h3>Notatnik</h3>
+                    <p>Twoje pomysły, informacje i zapiski.</p>
+                </div>
+                <span class="section-tag">NOTES</span>
+            </div>
+
+            <div class="panel-card form-card">
+                <h3 id="noteFormTitle">Nowa notatka</h3>
+                <input id="noteTitle" type="text" placeholder="Tytuł notatki">
+                <textarea id="noteText" placeholder="Wpisz treść notatki..."></textarea>
+                <div class="form-actions">
+                    <button class="primary-button" onclick="saveNote()">Zapisz notatkę</button>
+                    <button class="secondary-button" onclick="cancelNoteEdit()">Anuluj</button>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h3>Zapisane notatki</h3>
+                    <p>Możesz je edytować lub usuwać.</p>
+                </div>
+            </div>
+            <div id="noteList" class="notes-grid"></div>
+        </section>
+
+        <section class="module" id="tasks">
+            <div class="section-heading">
+                <div>
+                    <h3>Zadania szkolne</h3>
+                    <p>Organizuj naukę i pilnuj terminów.</p>
+                </div>
+                <span class="section-tag">SCHOOL MODE</span>
+            </div>
+
+            <div class="panel-card form-card">
+                <h3>Dodaj zadanie</h3>
+                <input id="taskTitle" type="text" placeholder="Np. Matematyka – zadania 1–5">
+                <div class="form-row">
+                    <select id="taskSubject">
+                        <option value="Matematyka">Matematyka</option>
+                        <option value="Język polski">Język polski</option>
+                        <option value="Język angielski">Język angielski</option>
+                        <option value="Informatyka">Informatyka</option>
+                        <option value="Fizyka">Fizyka</option>
+                        <option value="Chemia">Chemia</option>
+                        <option value="Historia">Historia</option>
+                        <option value="Geografia">Geografia</option>
+                        <option value="Biologia">Biologia</option>
+                        <option value="Inne">Inne</option>
+                    </select>
+                    <input id="taskDate" type="date">
+                </div>
+                <button class="primary-button" onclick="addTask()">+ Dodaj zadanie</button>
+            </div>
+
+            <div class="task-summary" id="taskSummary">0 zadań do wykonania</div>
+            <div id="taskList" class="task-list"></div>
+        </section>
+
+        <section class="module" id="games">
+            <div class="section-heading">
+                <div>
+                    <h3>Strefa gier</h3>
+                    <p>Krótka przerwa od obowiązków.</p>
+                </div>
+                <span class="section-tag">GAME ZONE</span>
+            </div>
+
+            <div class="game-card">
+                <div class="game-icon">?</div>
+                <span class="eyebrow">MINI GAME / 001</span>
+                <h2>Zgadnij liczbę</h2>
+                <p>Wylosowałem liczbę od 1 do 100. Spróbuj ją odgadnąć!</p>
+                <input id="guessInput" type="number" min="1" max="100" placeholder="Twoja liczba">
+                <button class="primary-button" onclick="checkGuess()">Sprawdź</button>
+                <button class="secondary-button" onclick="newGame()">Nowa gra</button>
+                <h3 id="gameMessage">Powodzenia!</h3>
+                <span id="attempts">Liczba prób: 0</span>
+            </div>
+        </section>
+
+        <section class="module" id="tools">
+            <div class="section-heading">
+                <div>
+                    <h3>Narzędzia</h3>
+                    <p>Przydatne funkcje na co dzień.</p>
+                </div>
+                <span class="section-tag">TOOLS</span>
+            </div>
+
+            <div class="tools-grid">
+                <div class="panel-card tool-card">
+                    <span class="tool-icon">◷</span>
+                    <h3>Zegar</h3>
+                    <div class="big-clock" id="clock">00:00:00</div>
+                    <p>Aktualny czas</p>
+                </div>
+
+                <div class="panel-card tool-card">
+                    <span class="tool-icon">⏱</span>
+                    <h3>Stoper</h3>
+                    <div class="big-clock" id="stopwatch">00:00</div>
+                    <div class="form-actions centered">
+                        <button class="primary-button" onclick="startStopwatch()">Start</button>
+                        <button class="secondary-button" onclick="stopStopwatch()">Stop</button>
+                        <button class="secondary-button" onclick="resetStopwatch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="module" id="settings">
+            <div class="section-heading">
+                <div>
+                    <h3>Ustawienia</h3>
+                    <p>Dostosuj wygląd aplikacji do siebie.</p>
+                </div>
+                <span class="section-tag">CONFIGURATION</span>
+            </div>
+
+            <div class="panel-card settings-card">
+                <h3>Kolor akcentu</h3>
+                <p>Wybierz główny kolor interfejsu.</p>
+                <div class="color-options">
+                    <button class="color-choice blue" onclick="changeAccent('#3987f6')" aria-label="Niebieski"></button>
+                    <button class="color-choice purple" onclick="changeAccent('#9366f5')" aria-label="Fioletowy"></button>
+                    <button class="color-choice green" onclick="changeAccent('#22b889')" aria-label="Zielony"></button>
+                    <button class="color-choice red" onclick="changeAccent('#ed626e')" aria-label="Czerwony"></button>
+                </div>
+
+                <div class="settings-divider"></div>
+
+                <h3>Wielkość tekstu</h3>
+                <p>Dostosuj czytelność interfejsu.</p>
+                <select id="textSizeSelect" onchange="changeTextSize(this.value)">
+                    <option value="14px">Mały</option>
+                    <option value="16px" selected>Normalny</option>
+                    <option value="18px">Duży</option>
+                    <option value="20px">Bardzo duży</option>
+                </select>
+
+                <div class="settings-divider"></div>
+
+                <h3>Dane aplikacji</h3>
+                <p>Notatki i zadania są przechowywane lokalnie w tej przeglądarce.</p>
+                <button class="secondary-button" onclick="resetSettings()">Przywróć domyślny wygląd</button>
+            </div>
+
+            <div class="about-card">
+                <strong>CENTRUM OPERACYJNE NASA 1.0</strong>
+                <span>Personal workspace • School • Technology</span>
+                <small>Stworzone do nauki i organizacji.</small>
+            </div>
+        </section>
+
+        <footer>
+            <span>CENTRUM OPERACYJNE NASA 1.0</span>
+            <span>PERSONAL DIGITAL WORKSPACE</span>
+        </footer>
+
+    </main>
+</div>
+
+<div id="notification" class="notification">
+    <span id="notificationText"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
